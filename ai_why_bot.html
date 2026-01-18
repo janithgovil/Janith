@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Flash‑Recall Sprint</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #020617, #0f172a);
+      color: #e5e7eb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .game {
+      background: #020617;
+      width: 420px;
+      padding: 25px;
+      border-radius: 18px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.7);
+      text-align: center;
+    }
+    h1 {
+      margin-bottom: 10px;
+    }
+    .question {
+      font-size: 18px;
+      margin: 20px 0;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      font-size: 15px;
+    }
+    button {
+      margin-top: 12px;
+      padding: 10px;
+      width: 100%;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      background: #22c55e;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #16a34a;
+    }
+    .info {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 15px;
+      font-size: 14px;
+    }
+    .result {
+      margin-top: 15px;
+      font-size: 16px;
+      min-height: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="game">
+    <h1>⏱️ Flash‑Recall Sprint</h1>
+    <p>Answer fast. It gets harder.</p>
+
+    <div class="question" id="question">Press Start</div>
+    <input id="answer" placeholder="Type your answer here" disabled />
+    <button onclick="submitAnswer()">Submit</button>
+
+    <div class="info">
+      <div>Score: <span id="score">0</span></div>
+      <div>Level: <span id="level">1</span></div>
+    </div>
+
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    const questions = [
+      // Science – Class 7
+      { q: "What is photosynthesis?", a: "food making process in plants" },
+      { q: "Which gas is released during photosynthesis?", a: "oxygen" },
+      { q: "What do we call animals that eat plants?", a: "herbivores" },
+      { q: "Name the process of water cycle where water vapour turns into liquid.", a: "condensation" },
+      { q: "What is the boiling point of water?", a: "100" },
+
+      // Mathematics – Class 7
+      { q: "What is the perimeter of a rectangle?", a: "2(l+b)" },
+      { q: "What is 7 × 8?", a: "56" },
+      { q: "How many degrees are there in a right angle?", a: "90" },
+      { q: "What is the sum of angles of a triangle?", a: "180" },
+      { q: "What is the place value of 5 in 50?", a: "50" },
+
+      // Social Science – Class 7
+      { q: "Who is known as the Father of Indian Constitution?", a: "b r ambedkar" },
+      { q: "What do we call people who write about the past?", a: "historians" },
+      { q: "Which is the largest continent?", a: "asia" },
+      { q: "What is democracy?", a: "rule by the people" },
+      { q: "What do we call a written record of past events?", a: "history" }
+    ];
+
+    let score = 0;
+    let level = 1;
+    let current = 0;
+
+    // start with first question
+    window.onload = () => {
+      document.getElementById("question").innerText = questions[current].q;
+      document.getElementById("answer").disabled = false;
+    };
+
+    function nextQuestion() {
+      document.getElementById("answer").value = "";
+      document.getElementById("answer").disabled = false;
+      document.getElementById("question").innerText = questions[current].q;
+    }
+
+    function submitAnswer() {
+      const userAns = document.getElementById("answer").value.toLowerCase().trim();
+      const correct = questions[current].a;
+
+      if (userAns === "") return;
+
+      if (userAns.includes(correct)) {
+        score++;
+        document.getElementById("result").innerText = "✅ Correct!";
+        if (score % 3 === 0) level++;
+      } else {
+        document.getElementById("result").innerText = "❌ Wrong! Correct: " + correct;
+      }
+
+      document.getElementById("score").innerText = score;
+      document.getElementById("level").innerText = level;
+
+      current = (current + 1) % questions.length;
+      document.getElementById("answer").value = "";
+
+      setTimeout(() => {
+        document.getElementById("question").innerText = questions[current].q;
+      }, 800);
+    }
+
+      const userAns = document.getElementById("answer").value.toLowerCase().trim();
+      const correct = questions[current].a;
+
+      if (userAns.includes(correct)) {
+        score++;
+        document.getElementById("result").innerText = "✅ Correct!";
+        if (score % 2 === 0) level++;
+      } else {
+        document.getElementById("result").innerText = "❌ Wrong! Correct: " + correct;
+      }
+
+      document.getElementById("score").innerText = score;
+      document.getElementById("level").innerText = level;
+
+      current = (current + 1) % questions.length;
+      setTimeout(nextQuestion, 1000);
+    
+  </script>
+</body>
+</html>
